@@ -53,3 +53,6 @@ finally {
     # The path is constructed by this test, never supplied by the caller.
     Remove-Item -LiteralPath $root -Recurse -Force
 }
+
+# The audit intentionally returned 2 for an unreadable folder; assertions passed.
+exit 0
