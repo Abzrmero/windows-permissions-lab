@@ -2,7 +2,7 @@
 
 A small read-only tool for checking Windows folder permissions against a defined access policy. The project started with a simulated service desk ticket about a folder missing after a permissions change. Rather than inspecting each ACL by hand, the tool compares snapshots and produces an exception report.
 
-It is a graduate learning project. The original guided exercise is documented in [the lab notes](docs/original-lab.md); the audit implementation was developed with AI assistance for further practice.
+It is a graduate learning project. The original guided exercise is documented in [the lab notes](docs/original-lab.md).
 
 ## What it does
 
