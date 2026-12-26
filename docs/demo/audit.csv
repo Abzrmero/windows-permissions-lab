@@ -1,0 +1,7 @@
+Folder,Status,Identity,Code,Detail
+Shared,REVIEW,Users,MISSING_ALLOW,Required bits absent: 0x200A9
+Finance,REVIEW,Everyone,EXCESS_ALLOW,Allow bits outside policy: 0x1F01FF
+Public,PASS,,,
+Archive,REVIEW,Users,DENY_OVERLAP,Deny overlaps required bits: 0x1
+Training,PASS,,,
+Restricted,ERROR,,UNREADABLE,ACL could not be collected

@@ -1,0 +1,23 @@
+name: Check permission audit
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test audit rules and reports
+        run: python -m unittest discover -s tests -v
+      - name: Verify Windows collector in an isolated temporary folder
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./tests/check-windows-collector.ps1
