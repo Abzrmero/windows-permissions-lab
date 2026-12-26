@@ -1,80 +1,88 @@
-# Windows Folder Permissions Lab
+# Windows Permissions Audit
 
-A small Windows service desk exercise based on a simulated ticket about a folder disappearing after a permissions change. I practised checking NTFS access, making a limited permission change and verifying the result using PowerShell.
+A small read-only tool for checking Windows folder permissions against a defined access policy. The project started with a simulated service desk ticket about a folder missing after a permissions change. Rather than inspecting each ACL by hand, the tool compares snapshots and produces an exception report.
 
-**Lab date:** 26 December 2026  
-**Tools:** Windows PowerShell, Get-Acl and icacls
+It is a graduate learning project. The original guided exercise is documented in [the lab notes](docs/original-lab.md); the audit implementation was developed with AI assistance for further practice.
 
-## Scenario
+## What it does
 
-The folder should be readable by the local Users group. Before changing anything, I wanted to check whether the folder still existed and what access was already configured. I worked on a new temporary folder rather than a real shared drive, with guidance during the exercise.
+- Collects ACL entries from specified Windows folders using PowerShell.
+- Compares the permissions recorded for selected security groups with a JSON policy.
+- Reports missing or overly broad allow entries, overlapping deny entries, unlisted trustees and incomplete collection.
+- Exports a local HTML dashboard and CSV report without changing ACLs.
 
-## 1. Create the practice folder
+![Example audit report generated from fictional data](docs/demo/report.png)
 
-Run the commands below in Windows PowerShell in a disposable local environment. Do not substitute a system directory, personal folder or production share.
+## Run the demo
 
-```powershell
-$lab = Join-Path $env:TEMP ('ServiceDesk-INC0009-' + (Get-Random))
-New-Item -ItemType Directory -Path "$lab\Shared"
+Requires Python 3.10 or newer. No third-party Python packages or Windows installation are required for the sample data.
+
+```sh
+python audit.py samples/acl-snapshot.json samples/policy.json --output-dir reports
+python -m unittest discover -s tests -v
 ```
 
-## 2. Check the folder and its permissions
+Open `reports/audit.html` in a browser or `reports/audit.csv` in a spreadsheet. Use a new output directory for each run; existing reports are not overwritten. The demo is deliberately not a pass-only scenario.
+
+| Folder | Result | Reason |
+| --- | --- | --- |
+| Shared | Review | Users' required read and execute entry is missing |
+| Finance | Review | Everyone has access beyond policy |
+| Public | Pass | Configured ACL-entry rules match |
+| Archive | Review | A deny entry overlaps the required access bits |
+| Training | Pass | Inherited read and execute entry matches |
+| Restricted | Error | ACL collection failed |
+
+The sample is fictional. Its expected total is **2 pass, 3 review, 1 error**. Exit code 0 means no policy exceptions, 1 means at least one review, and 2 means the audit could not fully complete (including the deliberately unreadable sample folder). See the [generated CSV report](docs/demo/audit.csv).
+
+## Collect a local Windows snapshot
+
+Use Windows PowerShell 5.1 or newer, ordinary access to your own folders, and Python. Start in a new disposable lab directory. The script does not recurse nor grant permissions.
 
 ```powershell
-Test-Path "$lab\Shared"
-(Get-Acl "$lab\Shared").Access | Format-Table IdentityReference, FileSystemRights, AccessControlType, IsInherited -AutoSize
+$root = Join-Path $env:TEMP ('AclAudit-' + (Get-Random))
+New-Item -ItemType Directory -Path (Join-Path $root 'Shared')
+New-Item -ItemType Directory -Path (Join-Path $root 'Training')
+New-Item -ItemType Directory -Path private -Force
+.\Export-FolderAcl.ps1 -Root $root -Folders Shared,Training -Output private\snapshot.json
 ```
 
-The folder existed. The permissions below are a redacted summary of the table I inspected, with local machine and account identifiers omitted.
-
-| Account or group | Access | Type | Inherited |
-| --- | --- | --- | --- |
-| Local sandbox group | Modify, Synchronize | Allow | True |
-| Local security identifier | Modify, Synchronize | Allow | True |
-| SYSTEM | FullControl | Allow | True |
-| Administrators | FullControl | Allow | True |
-| Local administrator | FullControl | Allow | True |
-
-There was no separate Users group entry. This was a useful clue for the simulated ticket, but it did not prove that an actual user had been denied access. Group membership and other permissions can affect effective access.
-
-## 3. Apply a limited fix
+Make a local copy of `samples/policy.json` containing just the chosen folder names, and change the required groups to match the lab. For example, `Shared` requires local Users to have ReadAndExecute and permits Administrators and SYSTEM to have FullControl. This is a made-up policy for practice, not a universal Windows baseline.
 
 ```powershell
-if ($lab -notlike "$env:TEMP\ServiceDesk-INC0009-*") {
-    throw 'Not the practice folder'
-}
-
-# Save the existing ACL before changing it.
-$before = Get-Acl "$lab\Shared"
-icacls "$lab\Shared" /grant '*S-1-5-32-545:(OI)(CI)RX'
+python audit.py private\snapshot.json private\policy.json --output-dir reports\local
 ```
 
-I used read and execute (RX) rather than Full Control because the scenario only required read access. The SID identifies the built-in Users group regardless of the Windows display language. OI and CI allow the entry to be inherited by files and subfolders. The existing inherited entries were not deliberately removed.
+Keep real ACL exports in `private/` and do not commit them: real user and domain SIDs can identify accounts. The script only exports folder names and access entries, not machine names, file contents or absolute paths. The Windows integration test runs in a disposable folder on the hosted Windows CI runner; see [test notes](docs/testing.md).
 
-The command reported one file successfully processed and zero failures.
+## How the project works
 
-## 4. Verify the change
-
-I repeated the checks in step 2 and confirmed the new entry:
-
-| Identity | Access | Type | Inherited |
-| --- | --- | --- | --- |
-| BUILTIN\Users | ReadAndExecute | Allow | False |
-
-The explicit Allow entry confirms that the requested permission was added to the practice folder. It does not confirm that another user can open the folder or that an SMB share works. A separate standard-user access test would be the next verification step in a real ticket.
-
-## Rollback and next steps
-
-While the original PowerShell session and saved ACL are available, the following command can restore the original folder ACL. This is a documented recovery step, not a rollback test completed during the exercise.
-
-```powershell
-Set-Acl -Path "$lab\Shared" -AclObject $before
+```text
+Windows folders --> PowerShell collector --> JSON snapshot
+                                                |
+JSON policy --------------------------------> audit.py
+                                                |
+                                           report.py
+                                           /       \
+                                          HTML     CSV
 ```
 
-Repeat the permissions check after restoring it. The temporary folder can then be removed once no longer needed. I would next practise testing read access and denied write access from a separate standard-user account in an isolated Windows VM.
+| File | Purpose |
+| --- | --- |
+| Export-FolderAcl.ps1 | Read access rules on explicitly selected directories |
+| audit.py | Validate input, compare allow/deny masks and determine status |
+| report.py | Format audit results as HTML and CSV |
+| samples/ | Fictional ACL snapshot and example policy |
+| tests/ | Rule and CLI integration tests |
+| docs/ | Original exercise, design notes, generated demo and test evidence |
+
+The implementation compares bit masks rather than permission labels. This matters because permissions can be combined across access entries. Inherited entries count, but inherit-only entries are ignored for the folder itself. Synchronize is permitted where Windows adds it to ordinary allow entries. A deny that overlaps required bits is a review finding, not a calculation of effective access.
+
+See [design decisions](docs/design.md) for the schema and limits.
 
 ## References
 
-- [Get-Acl (Microsoft Learn)](https://learn.microsoft.com/powershell/module/microsoft.powershell.security/get-acl)
-- [icacls (Microsoft Learn)](https://learn.microsoft.com/windows-server/administration/windows-commands/icacls)
-- [Set-Acl (Microsoft Learn)](https://learn.microsoft.com/powershell/module/microsoft.powershell.security/set-acl)
+- [Get-Acl](https://learn.microsoft.com/powershell/module/microsoft.powershell.security/get-acl)
+- [FileSystemRights](https://learn.microsoft.com/dotnet/api/system.security.accesscontrol.filesystemrights)
+- [GetAccessRules](https://learn.microsoft.com/dotnet/api/system.security.accesscontrol.directoryobjectsecurity.getaccessrules)
+- [PropagationFlags](https://learn.microsoft.com/dotnet/api/system.security.accesscontrol.propagationflags)
