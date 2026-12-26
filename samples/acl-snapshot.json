@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "folders": [
+    {
+      "name": "Shared",
+      "status": "ok",
+      "entries": [
+        {
+          "sid": "S-1-5-32-544",
+          "mask": 2032127,
+          "type": "Allow",
+          "inherited": true,
+          "inherit_only": false
+        },
+        {
+          "sid": "S-1-5-18",
+          "mask": 2032127,
+          "type": "Allow",
+          "inherited": true,
+          "inherit_only": false
+        }
+      ]
+    },
+    {
+      "name": "Finance",
+      "status": "ok",
+      "entries": [
+        {
+          "sid": "S-1-5-32-544",
+          "mask": 2032127,
+          "type": "Allow",
+          "inherited": true,
+          "inherit_only": false
+        },
+        {
+          "sid": "S-1-5-18",
+          "mask": 2032127,
+          "type": "Allow",
+          "inherited": true,
+          "inherit_only": false
+        },
+        {
+          "sid": "S-1-5-32-545",
+          "mask": 1179817,
+          "type": "Allow",
+          "inherited": false,
+          "inherit_only": false
+        },
+        {
+          "sid": "S-1-1-0",
+          "mask": 2032127,
+          "type": "Allow",
+          "inherited": false,
+          "inherit_only": false
+        }
+      ]
+    },
+    {
+      "name": "Public",
+      "status": "ok",
+      "entries": [
+        {
+          "sid": "S-1-5-32-544",
+          "mask": 2032127,
+          "type": "Allow",
+          "inherited": true,
+          "inherit_only": false
+        },
+        {
+          "sid": "S-1-5-18",
+          "mask": 2032127,
+          "type": "Allow",
+          "inherited": true,
+          "inherit_only": false
+        },
+        {
+          "sid": "S-1-5-32-545",
+          "mask": 1179817,
+          "type": "Allow",
+          "inherited": false,
+          "inherit_only": false
+        }
+      ]
+    },
+    {
+      "name": "Archive",
+      "status": "ok",
+      "entries": [
+        {
+          "sid": "S-1-5-32-544",
+          "mask": 2032127,
+          "type": "Allow",
+          "inherited": true,
+          "inherit_only": false
+        },
+        {
+          "sid": "S-1-5-18",
+          "mask": 2032127,
+          "type": "Allow",
+          "inherited": true,
+          "inherit_only": false
+        },
+        {
+          "sid": "S-1-5-32-545",
+          "mask": 1179817,
+          "type": "Allow",
+          "inherited": false,
+          "inherit_only": false
+        },
+        {
+          "sid": "S-1-5-32-545",
+          "mask": 1,
+          "type": "Deny",
+          "inherited": false,
+          "inherit_only": false
+        }
+      ]
+    },
+    {
+      "name": "Training",
+      "status": "ok",
+      "entries": [
+        {
+          "sid": "S-1-5-32-544",
+          "mask": 2032127,
+          "type": "Allow",
+          "inherited": true,
+          "inherit_only": false
+        },
+        {
+          "sid": "S-1-5-18",
+          "mask": 2032127,
+          "type": "Allow",
+          "inherited": true,
+          "inherit_only": false
+        },
+        {
+          "sid": "S-1-5-32-545",
+          "mask": 1179817,
+          "type": "Allow",
+          "inherited": true,
+          "inherit_only": false
+        }
+      ]
+    },
+    {
+      "name": "Restricted",
+      "status": "error",
+      "entries": []
+    }
+  ]
+}

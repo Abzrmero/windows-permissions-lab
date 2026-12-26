@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "folders": [
+    {
+      "name": "Shared",
+      "rules": [
+        {
+          "sid": "S-1-5-32-545",
+          "label": "Users",
+          "minimum": "ReadAndExecute",
+          "maximum": "ReadAndExecute"
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "label": "Administrators",
+          "minimum": "FullControl",
+          "maximum": "FullControl"
+        },
+        {
+          "sid": "S-1-5-18",
+          "label": "SYSTEM",
+          "minimum": "FullControl",
+          "maximum": "FullControl"
+        },
+        {
+          "sid": "S-1-1-0",
+          "label": "Everyone",
+          "minimum": "None",
+          "maximum": "None"
+        }
+      ]
+    },
+    {
+      "name": "Finance",
+      "rules": [
+        {
+          "sid": "S-1-5-32-545",
+          "label": "Users",
+          "minimum": "ReadAndExecute",
+          "maximum": "ReadAndExecute"
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "label": "Administrators",
+          "minimum": "FullControl",
+          "maximum": "FullControl"
+        },
+        {
+          "sid": "S-1-5-18",
+          "label": "SYSTEM",
+          "minimum": "FullControl",
+          "maximum": "FullControl"
+        },
+        {
+          "sid": "S-1-1-0",
+          "label": "Everyone",
+          "minimum": "None",
+          "maximum": "None"
+        }
+      ]
+    },
+    {
+      "name": "Public",
+      "rules": [
+        {
+          "sid": "S-1-5-32-545",
+          "label": "Users",
+          "minimum": "ReadAndExecute",
+          "maximum": "ReadAndExecute"
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "label": "Administrators",
+          "minimum": "FullControl",
+          "maximum": "FullControl"
+        },
+        {
+          "sid": "S-1-5-18",
+          "label": "SYSTEM",
+          "minimum": "FullControl",
+          "maximum": "FullControl"
+        },
+        {
+          "sid": "S-1-1-0",
+          "label": "Everyone",
+          "minimum": "None",
+          "maximum": "None"
+        }
+      ]
+    },
+    {
+      "name": "Archive",
+      "rules": [
+        {
+          "sid": "S-1-5-32-545",
+          "label": "Users",
+          "minimum": "ReadAndExecute",
+          "maximum": "ReadAndExecute"
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "label": "Administrators",
+          "minimum": "FullControl",
+          "maximum": "FullControl"
+        },
+        {
+          "sid": "S-1-5-18",
+          "label": "SYSTEM",
+          "minimum": "FullControl",
+          "maximum": "FullControl"
+        },
+        {
+          "sid": "S-1-1-0",
+          "label": "Everyone",
+          "minimum": "None",
+          "maximum": "None"
+        }
+      ]
+    },
+    {
+      "name": "Training",
+      "rules": [
+        {
+          "sid": "S-1-5-32-545",
+          "label": "Users",
+          "minimum": "ReadAndExecute",
+          "maximum": "ReadAndExecute"
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "label": "Administrators",
+          "minimum": "FullControl",
+          "maximum": "FullControl"
+        },
+        {
+          "sid": "S-1-5-18",
+          "label": "SYSTEM",
+          "minimum": "FullControl",
+          "maximum": "FullControl"
+        },
+        {
+          "sid": "S-1-1-0",
+          "label": "Everyone",
+          "minimum": "None",
+          "maximum": "None"
+        }
+      ]
+    },
+    {
+      "name": "Restricted",
+      "rules": [
+        {
+          "sid": "S-1-5-32-545",
+          "label": "Users",
+          "minimum": "ReadAndExecute",
+          "maximum": "ReadAndExecute"
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "label": "Administrators",
+          "minimum": "FullControl",
+          "maximum": "FullControl"
+        },
+        {
+          "sid": "S-1-5-18",
+          "label": "SYSTEM",
+          "minimum": "FullControl",
+          "maximum": "FullControl"
+        },
+        {
+          "sid": "S-1-1-0",
+          "label": "Everyone",
+          "minimum": "None",
+          "maximum": "None"
+        }
+      ]
+    }
+  ]
+}
